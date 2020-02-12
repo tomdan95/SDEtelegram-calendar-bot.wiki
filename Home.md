@@ -2,9 +2,9 @@ Welcome to the SDEtelegram-calendar-bot wiki!
 
 **# **Layers interface documentation:****
 
-· Google OAuth 2.0 adapter layer
+**## · Google OAuth 2.0 adapter layer**
 
-o /login
+### o /login
 
 § Supported Method:
 
