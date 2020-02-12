@@ -1,4 +1,111 @@
-Welcome to the SDEtelegram-calendar-bot wiki!
+# Welcome to the SDEtelegram-calendar-bot wiki!
 
-* # ciao
-* * lol
+**Layers interface documentation:**
+
+### - Google OAuth 2.0 adapter layer
+ - **/login**
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the chat requiring the login
+      - apipsw: token protecting my api because this layer needs to be exposed on the internet.
+    - Returns:
+      - Json file with the following parameter:
+      - login-completed:
+        - true if the user is already logged in
+        - false if the user needs to complete the login procedure
+      - Message:
+        - Message to display to the user
+      - Link:
+        - Link to the Google login page
+  - **/oauth2callback**
+    - This Method is invoked by the Google OAuth 2.0 API when the user completes the login procedure.
+    - Supported Method:
+      - Get
+    - Parameters:
+      - state: id of the completed login procedure
+      - code: token for accessing the user Google Account.
+    - Returns:
+      - HTML page informing the user if the login was successful.
+  - **/getCredentials**
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the chat of the user
+      - apipsw: token protecting my api because this layer needs to be exposed on the internet.
+    - Returns:
+      - Json file with the following parameter:
+      - k
+        - true if the user is logged in
+        - false if the user is not logged in
+      - token
+        - the stored token for accessing the user Google Acount
+### - Telegram Process centric service layer
+  - **/sucessfulLogin**
+    - Sends message to the chat of the user whose login procedure was successful.
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the user chat that successfully logged in
+    - Returns:
+      - Json file with the following parameter:
+      - k
+        - true if procedure was successful
+        - false if procedure was not successful
+  - **/reciveEvent**
+    - Method for displaying to the user an upcoming event:
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the user chat
+      - summary: summary of the event
+      - location: location of the event
+        - if the event location is not specified this parameter is not needed.
+    - Returns:
+      - Json file with the following parameter:
+      - k
+        - true if procedure was successful
+        - false if procedure was not successful
+  - **/getPosition**
+    - Method for recovering the user current position
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the user chat chat
+    - Returns:
+      - Json file with the following parameter:
+      - latitude
+      - longitude
+  - **/getActiveChats**
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - chatid: id of the user chat chat
+    - Returns:
+      - Json file with the following parameter:
+      - items
+        - list of active users chat id
+  - **/updateMessages**
+    - Supported Method:
+      - Get
+      - Post
+        - Experts a json file containing the parameter
+    - Parameters:
+      - No parameter needed
+    - Returns:
+      - Json file with the following parameter:
+      - k
+        - true if procedure was successful
+        - false if procedure was not successful
